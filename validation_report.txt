@@ -1,0 +1,158 @@
+Validation Report: Advanced Time Series Feature Engineering Pipeline
+==================================================================
+
+Project
+-------
+Advanced Time Series Feature Engineering Pipeline
+
+Dataset
+-------
+Name:
+Daily Minimum Temperatures in Melbourne, Australia
+
+Public URL:
+https://raw.githubusercontent.com/jbrownlee/Datasets/master/daily-min-temperatures.csv
+
+Target Variable
+---------------
+Temp
+
+Pipeline Script
+---------------
+ts_feature_pipeline.py
+
+Reusable Class
+--------------
+TimeSeriesFeaturePipeline
+
+Initial Data Processing
+-----------------------
+The script performs the following cleaning and indexing steps:
+
+1. Loads the dataset into a pandas DataFrame.
+2. Parses the Date column using pandas datetime parsing.
+3. Converts Temp into a numeric target variable.
+4. Drops rows with invalid dates or invalid target values.
+5. Sorts records chronologically.
+6. Removes duplicate Date records, keeping the latest.
+7. Sets Date as the DataFrame index.
+8. Enforces daily frequency using asfreq("D").
+9. Interpolates missing daily target values using time-based interpolation.
+
+Generated Feature Families
+--------------------------
+The pipeline generates more than five distinct feature types:
+
+1. Lag features
+   Examples:
+   - Temp_lag_1
+   - Temp_lag_2
+   - Temp_lag_3
+   - Temp_lag_7
+   - Temp_lag_14
+   - Temp_lag_30
+
+2. Rolling mean features
+   Examples:
+   - Temp_rolling_mean_3
+   - Temp_rolling_mean_7
+   - Temp_rolling_mean_14
+   - Temp_rolling_mean_30
+
+3. Rolling standard deviation features
+   Examples:
+   - Temp_rolling_std_3
+   - Temp_rolling_std_7
+   - Temp_rolling_std_14
+   - Temp_rolling_std_30
+
+4. Rolling min, max, and range features
+   Examples:
+   - Temp_rolling_min_7
+   - Temp_rolling_max_7
+   - Temp_rolling_range_7
+
+5. Expanding window statistics
+   Examples:
+   - Temp_expanding_mean
+   - Temp_expanding_std
+   - Temp_expanding_min
+   - Temp_expanding_max
+
+6. Date-time calendar features
+   Examples:
+   - day_of_week
+   - day_name
+   - day_of_month
+   - day_of_year
+   - week_of_year
+   - month
+   - month_name
+   - quarter
+   - year
+   - is_weekend
+   - is_month_start
+   - is_month_end
+
+7. Difference and percent-change features
+   Examples:
+   - Temp_diff_1
+   - Temp_diff_7
+   - Temp_pct_change_1
+   - Temp_pct_change_7
+
+Validation Logic
+----------------
+The script validates that the output contains key generated columns from different
+feature families, including:
+
+- day_of_week
+- month
+- is_weekend
+- Temp_lag_1
+- Temp_lag_7
+- Temp_rolling_mean_7
+- Temp_rolling_std_7
+- Temp_rolling_min_7
+- Temp_rolling_max_7
+- Temp_expanding_mean
+- Temp_diff_1
+- Temp_pct_change_1
+
+Local Test Command Used
+-----------------------
+python ts_feature_pipeline.py --use-sample --output-dir output
+
+Sample Execution Log
+--------------------
+INFO | Loading embedded sample dataset.
+INFO | Cleaned and indexed time series. rows=40 start=1981-01-01 end=1981-02-09
+INFO | Feature validation passed. Generated 51 columns.
+INFO | Wrote full feature-rich dataset to output/feature_rich_timeseries.csv
+INFO | Wrote sample feature-rich dataset to output/feature_rich_timeseries_sample.csv
+INFO | Time series feature engineering pipeline completed successfully.
+
+Output Files
+------------
+1. output/feature_rich_timeseries.csv
+   Full feature-rich DataFrame.
+
+2. output/feature_rich_timeseries_sample.csv
+   First 25 rows of the feature-rich DataFrame for quick review.
+
+Success Criteria Mapping
+------------------------
+1. Public GitHub repository link is provided in the task comment.
+   - Add the repository URL after uploading the files.
+
+2. The ts_feature_pipeline.py script runs without errors.
+   - Verified using embedded sample mode.
+
+3. The script successfully processes the chosen public time series dataset.
+   - Default mode loads the public daily minimum temperatures dataset from GitHub.
+
+4. The script generates at least 5 different types of time series features.
+   - Generates lag, rolling, expanding, date-time, and change-based features.
+
+5. The output demonstrates a feature-rich pandas DataFrame with newly engineered features.
+   - Writes feature_rich_timeseries.csv and feature_rich_timeseries_sample.csv.
